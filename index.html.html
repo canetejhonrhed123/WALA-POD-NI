@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #070444 0%, #430404 100%);
+            background-attachment: fixed;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #0517d8;
+        }
+
+        .form_wrapper {
+            background: rgba(246, 250, 250, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.909);
+            width: 100%;
+            max-width: 450px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(6, 31, 154, 0.913);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form_wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0b058d, #cb1c1c, #1906ad);
+        }
+
+        .form_container {
+            margin-top: 20px;
+        }
+
+        .title_container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title_container h3 {
+            color: #2d3748;
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            letter-spacing: 0.5px;
+        }
+
+        .title_container hr {
+            border: none;
+            height: 4px;
+            background: linear-gradient(to right, #0c038f, #0b0eae);
+            margin: 15px auto 0;
+            border-radius: 2px;
+            width: 80px;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container p {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 25px;
+            font-size: 16px;
+            font-weight: 300;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d3748;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        input[type="date"],
+        input[type="file"] {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            background-color: #f8fafc;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        input[type="file"] {
+            padding: 10px 15px;
+            background-color: #f8fafc;
+        }
+
+        .input-group::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 42px;
+            width: 20px;
+            height: 20px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.5;
+        }
+
+
+        input:focus {
+            outline: none;
+            border-color: #020c97;
+            box-shadow: 0 0 0 4px rgba(72, 187, 120, 0.1);
+            background-color: white;
+            transform: translateY(-1px);
+        }
+
+        .radio-group {
+            margin-bottom: 25px;
+        }
+
+        .radio-group>label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .radio-option:hover {
+            background-color: #f0f9ff;
+        }
+
+        .radio-option input[type="radio"] {
+            width: auto;
+            margin-right: 10px;
+            accent-color: #8b0606;
+            transform: scale(1.2);
+        }
+
+        .radio-option label {
+            margin: 0;
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: normal;
+            cursor: pointer;
+            color: #4a5568;
+        }
+
+        input[type="file"] {
+            padding-left: 15px;
+        }
+
+        input[type="file"]::file-selector-button {
+            background: #0810a7;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: background 0.3s;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            background: #074b98;
+        }
+
+        input[type="submit"] {
+            background: linear-gradient(45deg, #ed0404, #0e0ae4);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            box-shadow: 0 6px 20px rgba(11, 7, 212, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input[type="submit"]:hover {
+            background: linear-gradient(45deg, #0f068f, #a70a0a);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(11, 38, 215, 0.4);
+        }
+
+        input[type="submit"]:active {
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .form_wrapper {
+                padding: 25px;
+                border-radius: 15px;
+            }
+
+            .title_container h3 {
+                font-size: 24px;
+            }
+
+            input[type="text"],
+            input[type="number"],
+            input[type="email"],
+            input[type="date"] {
+                padding: 12px 12px 12px 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form_wrapper">
+        <div class="form_container">
+            <div class="title_container">
+                <h3>Student Registration</h3>
+                <hr>
+            </div>
+            <form class="container" action="/submit" method="POST" enctype="multipart/form-data">
+                <p>Welcome! Please fill in your details to complete registration.</p>
+
+                <div class="input-group">
+                    <label for="studentname"><b>Student Name</b></label>
+                    <input type="text" id="studentname" name="studentname" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="studentmobile"><b>Mobile Number</b></label>
+                    <input type="number" id="studentmobile" name="studentmobile" placeholder="Enter your mobile number"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <label for="myemail"><b>Email Address</b></label>
+                    <input type="email" id="myemail" name="myemail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="studentfathername"><b>Father's Name</b></label>
+                    <input type="text" id="studentfathername" name="studentfathername"
+                        placeholder="Enter your father's name" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="studentdob"><b>Date of Birth</b></label>
+                    <input type="date" id="studentdob" name="studentdob" required>
+                </div>
+                <div class="radio-group">
+                    <label><b>Gender</b></label>
+                    <div class="radio-option">
+                        <input type="radio" id="male" name="gender" value="MALE" required>
+                        <label for="male">Male</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="female" name="gender" value="FEMALE">
+                        <label for="female">Female</label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="myfile"><b>Upload Document (e.g., Photo or ID)</b></label>
+                    <input type="file" id="myfile" name="myfile" accept="image/*,application/pdf">
+                </div>
+
+                <input type="submit" value="Submit Registration">
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
